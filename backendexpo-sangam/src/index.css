@@ -1,0 +1,261 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* SANGAM Design System - Military Command & Control
+   Colors: Deep slate base, Indian flag accents (saffron, green), tactical greens
+   All colors in HSL format
+*/
+
+@layer base {
+  :root {
+    /* Public Site - Clean, Authoritative */
+    --background: 222 47% 6%;
+    --foreground: 210 20% 95%;
+
+    --card: 222 47% 8%;
+    --card-foreground: 210 20% 95%;
+
+    --popover: 222 47% 8%;
+    --popover-foreground: 210 20% 95%;
+
+    /* Primary: Deep Navy - Authority */
+    --primary: 222 47% 15%;
+    --primary-foreground: 210 20% 98%;
+
+    /* Secondary: Slate */
+    --secondary: 220 30% 12%;
+    --secondary-foreground: 210 20% 90%;
+
+    --muted: 220 20% 18%;
+    --muted-foreground: 215 16% 55%;
+
+    /* Accent: Saffron - Indian Flag */
+    --accent: 30 100% 50%;
+    --accent-foreground: 222 47% 6%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 20% 18%;
+    --input: 220 20% 15%;
+    --ring: 30 100% 50%;
+
+    --radius: 0.375rem;
+
+    /* SANGAM Specific Colors */
+    --sangam-saffron: 30 100% 50%;
+    --sangam-green: 140 50% 35%;
+    --sangam-white: 0 0% 100%;
+    
+    /* Status Colors */
+    --status-online: 142 70% 45%;
+    --status-degraded: 38 92% 50%;
+    --status-offline: 0 72% 51%;
+    --status-clean: 142 70% 45%;
+    --status-warning: 38 92% 50%;
+    --status-compromised: 0 72% 51%;
+    
+    /* Alert Severity */
+    --alert-critical: 0 72% 51%;
+    --alert-warning: 38 92% 50%;
+    --alert-info: 217 91% 60%;
+    
+    /* Tactical Colors */
+    --tactical-grid: 220 20% 15%;
+    --tactical-glow: 30 100% 50%;
+    --command-bar: 222 47% 5%;
+    --command-border: 220 20% 20%;
+
+    /* Sidebar */
+    --sidebar-background: 222 47% 5%;
+    --sidebar-foreground: 210 20% 80%;
+    --sidebar-primary: 30 100% 50%;
+    --sidebar-primary-foreground: 222 47% 6%;
+    --sidebar-accent: 220 30% 12%;
+    --sidebar-accent-foreground: 210 20% 95%;
+    --sidebar-border: 220 20% 15%;
+    --sidebar-ring: 30 100% 50%;
+  }
+
+  .dark {
+    --background: 222 47% 4%;
+    --foreground: 210 20% 95%;
+
+    --card: 222 47% 6%;
+    --card-foreground: 210 20% 95%;
+
+    --popover: 222 47% 6%;
+    --popover-foreground: 210 20% 95%;
+
+    --primary: 30 100% 50%;
+    --primary-foreground: 222 47% 6%;
+
+    --secondary: 220 30% 10%;
+    --secondary-foreground: 210 20% 90%;
+
+    --muted: 220 20% 15%;
+    --muted-foreground: 215 16% 50%;
+
+    --accent: 30 100% 50%;
+    --accent-foreground: 222 47% 6%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 20% 15%;
+    --input: 220 20% 12%;
+    --ring: 30 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  /* Tactical scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-background;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/50;
+  }
+}
+
+@layer components {
+  /* Tactical Grid Background */
+  .tactical-grid {
+    background-image: 
+      linear-gradient(hsl(var(--tactical-grid)) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--tactical-grid)) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* Command glow effect */
+  .command-glow {
+    box-shadow: 0 0 20px hsl(var(--tactical-glow) / 0.15);
+  }
+
+  /* Saffron accent border */
+  .accent-border-left {
+    border-left: 3px solid hsl(var(--sangam-saffron));
+  }
+
+  /* Status indicators */
+  .status-pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+
+  /* Alert severity strips */
+  .severity-critical {
+    border-left: 4px solid hsl(var(--alert-critical));
+    background: linear-gradient(90deg, hsl(var(--alert-critical) / 0.1) 0%, transparent 100%);
+  }
+
+  .severity-warning {
+    border-left: 4px solid hsl(var(--alert-warning));
+    background: linear-gradient(90deg, hsl(var(--alert-warning) / 0.1) 0%, transparent 100%);
+  }
+
+  .severity-info {
+    border-left: 4px solid hsl(var(--alert-info));
+    background: linear-gradient(90deg, hsl(var(--alert-info) / 0.1) 0%, transparent 100%);
+  }
+
+  /* Card variants */
+  .card-tactical {
+    @apply bg-card border border-border rounded-md;
+    background: linear-gradient(180deg, hsl(var(--card)) 0%, hsl(222 47% 5%) 100%);
+  }
+
+  .card-command {
+    @apply bg-secondary/50 border border-command-border rounded-sm;
+  }
+
+  /* Risk indicator bar */
+  .risk-bar {
+    @apply h-2 rounded-full overflow-hidden bg-muted;
+  }
+
+  .risk-bar-fill {
+    @apply h-full transition-all duration-500;
+  }
+
+  /* Indian flag gradient - subtle */
+  .india-gradient {
+    background: linear-gradient(135deg, 
+      hsl(var(--sangam-saffron) / 0.8) 0%, 
+      hsl(var(--sangam-white) / 0.1) 50%, 
+      hsl(var(--sangam-green) / 0.8) 100%
+    );
+  }
+
+  /* Emblem glow */
+  .emblem-glow {
+    filter: drop-shadow(0 0 8px hsl(var(--sangam-saffron) / 0.4));
+  }
+
+  /* Hero gradient for public site */
+  .hero-gradient {
+    background: radial-gradient(ellipse at top, hsl(222 47% 12%) 0%, hsl(var(--background)) 70%);
+  }
+
+  /* Metric card hover */
+  .metric-card {
+    @apply transition-all duration-300;
+  }
+
+  .metric-card:hover {
+    @apply border-accent/50;
+    box-shadow: 0 0 20px hsl(var(--accent) / 0.1);
+  }
+}
+
+@layer utilities {
+  .text-gradient-india {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(90deg, 
+      hsl(var(--sangam-saffron)) 0%, 
+      hsl(var(--foreground)) 50%, 
+      hsl(var(--sangam-green)) 100%
+    );
+  }
+
+  .animate-scan {
+    animation: scan 3s linear infinite;
+  }
+
+  @keyframes scan {
+    0% {
+      transform: translateY(-100%);
+    }
+    100% {
+      transform: translateY(100%);
+    }
+  }
+}

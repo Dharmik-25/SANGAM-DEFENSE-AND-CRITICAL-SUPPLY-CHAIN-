@@ -1,0 +1,98 @@
+[
+  {
+    "id": "ASSET-77FD36665FE5",
+    "type": "Armors ",
+    "created_at": 1769275951556,
+    "synced": "REGISTERED",
+    "status": "clean",
+    "risk_score": 0,
+    "last_event_type": "TRANSIT",
+    "current_location": "Unknown Location",
+    "last_seen": 1769782397297
+  },
+  {
+    "id": "ASSET-253E650BDEEB",
+    "type": "Medical Kit",
+    "created_at": 1769275951612,
+    "synced": "REGISTERED",
+    "status": "compromised",
+    "risk_score": 90,
+    "last_event_type": "TAMPERED",
+    "last_seen": 1769782399741
+  },
+  {
+    "id": "ASSET-3E8AA7A68DB6",
+    "type": "Ammunition crate",
+    "created_at": 1769275951660,
+    "synced": "REGISTERED",
+    "status": "clean",
+    "risk_score": 0,
+    "last_event_type": "CHECKPOINT",
+    "last_seen": 1769782397377
+  },
+  {
+    "id": "ASSET-9DCDE8A41ECB",
+    "type": "Machine guns ",
+    "created_at": 1769275951428,
+    "synced": "REGISTERED",
+    "status": "clean",
+    "risk_score": 0,
+    "last_event_type": "REGISTERED",
+    "current_location": "Checkpoint Alpha",
+    "last_seen": 1769782394738
+  },
+  {
+    "id": "ASSET-C8F8FF099F5F",
+    "type": "Medicines",
+    "created_at": 1769275951449,
+    "synced": "REGISTERED",
+    "status": "clean",
+    "risk_score": 0,
+    "last_event_type": "TRANSIT",
+    "current_location": "Unknown Location",
+    "last_seen": 1769782397232
+  },
+  {
+    "id": "ASSET-16DFEF250263",
+    "type": "Grenades and Pistols ",
+    "created_at": 1769275951487,
+    "synced": "REGISTERED",
+    "status": "clean",
+    "risk_score": 0,
+    "last_event_type": "DISPATCH",
+    "last_seen": 1769782400992
+  },
+  {
+    "id": "ASSET-A282C0E022D3",
+    "type": "Fuel barrel",
+    "created_at": 1769275951522,
+    "synced": "REGISTERED",
+    "status": "clean",
+    "risk_score": 0,
+    "last_event_type": "TAMPER",
+    "last_seen": 1769782402211
+  },
+  {
+    "id": "ASSET-42BC6CCB2466",
+    "type": "100 GRENADE CRATES",
+    "created_at": 1769275951403,
+    "synced": "REGISTERED",
+    "status": "clean",
+    "risk_score": 0,
+    "last_event_type": "DISPATCH",
+    "current_location": "Unknown Location",
+    "last_seen": 1769782399830
+  },
+  {
+    "id": "ASSET-988EF36155DE",
+    "type": "Sangam products",
+    "batch": "Batch-002-2026",
+    "origin": "Pune ",
+    "created_at": 1769813311889,
+    "status": "clean",
+    "risk_score": 0,
+    "current_location": null,
+    "last_event_type": "REGISTERED",
+    "last_seen": 1769813312573
+  }
+]
